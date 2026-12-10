@@ -4,7 +4,14 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { GalleryCategory, GalleryPhoto } from "../data/gallery";
 
+import { copy } from "../data/localized-copy";
+
+const { all: ptAll, hotel: ptHotel, rooms: ptRooms, amenities: ptAmenities, ...ptControls } = copy["pt-br"].gallery;
+const { all: frAll, hotel: frHotel, rooms: frRooms, amenities: frAmenities, ...frControls } = copy.fr.gallery;
+
 const labels = {
+  "pt-br": { categories: { all: ptAll, hotel: ptHotel, rooms: ptRooms, amenities: ptAmenities }, ...ptControls },
+  fr: { categories: { all: frAll, hotel: frHotel, rooms: frRooms, amenities: frAmenities }, ...frControls },
   es: {
     categories: {
       all: "Todas",

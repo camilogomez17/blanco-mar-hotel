@@ -3,6 +3,7 @@
 import { emailHref } from "@/app/data/contact";
 import brandLogo from "../../public/blanco-mar/brand.png";
 import { expediaUrl, hotelsUrl } from "../data/hotel";
+import LanguageChooser from "./LanguageChooser";
 import StayCalendar from "./StayCalendar";
 import HotelInformationContact from "./HotelInformationContact";
 import { useEffect, useState } from "react";
@@ -16,26 +17,6 @@ const linktree = emailHref;
 const mapsUrl = "https://www.google.com/maps/dir/?api=1&destination=11.195237,-74.226814";
 const address = "Carrera 3 No. 18-113, El Rodadero, Santa Marta, Colombia";
 
-
-const languageLabels = {es:"Español",en:"English"} as const;
-function LanguageChooser(){
-  const pathname = usePathname();
-  const current = pathname.split("/")[1] === "en" ? "en" : "es";
- useEffect(()=>{const segment=window.location.pathname.split("/")[1];document.documentElement.lang=segment==="en"?segment:"es";},[]);
- function change(language:"es"|"en"){
-  const pathname=window.location.pathname;
-  const segments=pathname.split("/").filter(Boolean);
-  if(segments[0]==="en")segments.shift();
-  const routes: Record<string,string> = {"habitaciones":"rooms","informacion-del-hotel":"hotel-information","galeria":"gallery","ubicacion":"location","politicas":"policies","contacto":"contact"};
-  if(segments.length){
-    const slug=segments[0];
-    segments[0]=language==="en"?(routes[slug]??slug):(Object.keys(routes).find(key=>routes[key]===slug)??slug);
-  }
-  const destination=(language==="es"?"":"/"+language)+(segments.length?"/"+segments.join("/"):"/");
-  window.location.assign(destination+window.location.search+window.location.hash);
- }
- return <label className="language-chooser" data-language-chooser><span className="sr-only">Idioma / Language</span><span aria-hidden="true" className="language-chooser-icon">◎</span><select aria-label="Idioma / Language" value={current} onChange={e=>change(e.target.value as "es"|"en")}>{Object.entries(languageLabels).map(([code,label])=><option key={code} value={code}>{label}</option>)}</select></label>;
-}
 
 export function SiteHeader() {
  const [menuOpen,setMenuOpen]=useState(false);

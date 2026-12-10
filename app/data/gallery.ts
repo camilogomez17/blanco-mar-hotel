@@ -1,3 +1,6 @@
+import type { Locale } from "./locales";
+import { copy } from "./localized-copy";
+
 export type GalleryCategory = "hotel" | "rooms" | "amenities";
 
 export type GalleryPhoto = {
@@ -8,7 +11,7 @@ export type GalleryPhoto = {
   height: number;
 };
 
-type Locale = "es" | "en";
+
 
 const photos = [
   { file: "hotel_entrance_leveled.jpg", category: "hotel", width: 1024, height: 511, es: "Fachada y entrada de Blanco Mar Hotel", en: "Blanco Mar Hotel facade and entrance" },
@@ -27,12 +30,12 @@ const photos = [
   { file: "hotel_staircase_top_down_view.jpg", category: "hotel", width: 1024, height: 768, es: "Escalera vista desde el piso superior", en: "Staircase viewed from the upper floor" },
   { file: "hotel_driveway.jpg", category: "amenities", width: 1024, height: 768, es: "Acceso vehicular del hotel", en: "Hotel driveway" },
   { file: "parrot_wall_decorations.jpg", category: "hotel", width: 1024, height: 768, es: "Cuadros de loros en el hotel", en: "Parrot artwork inside the hotel" },
-] satisfies (Record<Locale, string> & Pick<GalleryPhoto, "category" | "width" | "height"> & { file: string })[];
+] satisfies (Record<"es" | "en", string> & Pick<GalleryPhoto, "category" | "width" | "height"> & { file: string })[];
 
 export function getGallery(locale: Locale): GalleryPhoto[] {
-  return photos.map(({ file, category, width, height, ...names }) => ({
+  return photos.map(({ file, category, width, height, ...names }, index) => ({
     src: `/blanco-mar-gallery/${file}`,
-    name: names[locale],
+    name: locale === "es" || locale === "en" ? names[locale] : copy[locale].photoCaptions[index],
     category,
     width,
     height,

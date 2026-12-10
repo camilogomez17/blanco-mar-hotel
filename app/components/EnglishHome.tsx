@@ -43,7 +43,7 @@ export default function Home({ language = "en" }: { language?: Locale }) {
             {[-1, 0, 1].map((offset) => {
               const index = (active + offset + photos.length) % photos.length;
               const photo = photos[index];
-              return <button key={offset} type="button" className={offset === 0 ? "filmstrip-slide is-current" : "filmstrip-slide"} onClick={() => offset < 0 ? previous() : offset > 0 ? next() : setShowAll(!showAll)} aria-label={offset === 0 ? `Show featured photos: ${photo.name}` : `View photo: ${photo.name}`}>
+              return <button key={offset} type="button" className={offset === 0 ? "filmstrip-slide is-current" : "filmstrip-slide"} onClick={() => offset < 0 ? previous() : offset > 0 ? next() : setShowAll(!showAll)} aria-label={`${translate(language, offset === 0 ? "Show featured photos" : "View photo")}: ${photo.name}`}>
                 <Image width={photo.width} height={photo.height} src={photo.src} alt="" sizes="(max-width: 480px) 86vw, (max-width: 800px) 78vw, (max-width: 1097px) 70vw, 768px" loading={offset === 0 ? "eager" : "lazy"} />
               </button>;
             })}
@@ -120,7 +120,7 @@ export default function Home({ language = "en" }: { language?: Locale }) {
       <section className="intro section-wrap">
         <div className="intro-label"><span className="rule" /> BLANCO MAR HOTEL</div>
         <div className="intro-copy">
-          <h1>{translate(language, "Discover El Rodadero.")}<br/><em>{translate(language, "Relax")}</em>{" "}{translate(language, "at Blanco Mar Hotel.")}</h1>
+          <h1>{translate(language, "Discover El Rodadero.")}<br/><em>{translate(language, "Relax")}</em>{` ${translate(language, "at Blanco Mar Hotel.")}`}</h1>
           <div>
             <p className="lead">{translate(language, "Stay near the beach in El Rodadero, Santa Marta.")}</p>
             <p>{translate(language, "Blanco Mar Hotel is an ideal starting point for exploring the city and its surroundings. Discover our rooms and amenities, and contact the hotel directly to plan your stay.")}</p>

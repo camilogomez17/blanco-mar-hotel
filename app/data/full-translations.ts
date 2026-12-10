@@ -147,6 +147,8 @@ const messages: Record<string, readonly [portuguese: string, french: string]> = 
   "About Blanco Mar Hotel": ["Sobre o Blanco Mar Hotel", "À propos du Blanco Mar Hotel"],
   "Blanco Mar Hotel is near the beach in El Rodadero, Santa Marta. Rooms have air conditioning, a private bathroom, and a flat-screen TV.": ["O Blanco Mar Hotel fica perto da praia em El Rodadero, Santa Marta. Os quartos têm ar-condicionado, banheiro privativo e TV de tela plana.", "Le Blanco Mar Hotel se trouve près de la plage à El Rodadero, à Santa Marta. Les chambres disposent de la climatisation, d’une salle de bains privative et d’un téléviseur à écran plat."],
   "Explore rooms": ["Conheça os quartos", "Découvrez les chambres"],
+  "View photo": ["Ver foto", "Voir la photo"],
+  "Colombia": ["Colômbia", "Colombie"],
   "View location": ["Ver localização", "Voir la situation"],
   "Discover El Rodadero.": ["Descubra El Rodadero.", "Découvrez El Rodadero."],
   "Relax": ["Relaxe", "Détendez-vous"],

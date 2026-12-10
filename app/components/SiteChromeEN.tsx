@@ -107,7 +107,7 @@ export function SiteFooter({ language = "en" }: { language?: Locale }) {
           <nav aria-label={translate(language, "Breadcrumb")} className="footer-breadcrumbs-inner">
             <ol>
               <li><a href={localizedPath("location", language)}>{translate(language, "Location")}</a></li>
-              <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/dir/?api=1&destination=11.195237,-74.226814">Colombia</a></li>
+              <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/dir/?api=1&destination=11.195237,-74.226814">{translate(language, "Colombia")}</a></li>
               <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/dir/?api=1&destination=11.195237,-74.226814">Santa Marta</a></li>
               <li><span aria-hidden="true">/</span><a href={home} aria-current={pathname === home ? "page" : undefined}>Blanco Mar Hotel</a></li>
               {pathname !== home && pageLabel && <li><span aria-hidden="true">/</span><span aria-current="page">{translate(language, pageLabel)}</span></li>}

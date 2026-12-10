@@ -1,4 +1,4 @@
-export const translatedLocales = ["pt-br", "fr"] as const;
+export const translatedLocales = ["pt-br", "fr", "zh-cn"] as const;
 export type TranslatedLocale = (typeof translatedLocales)[number];
 export type Locale = "es" | "en" | TranslatedLocale;
 
@@ -7,6 +7,7 @@ export const languages = {
   en: { label: "English", tag: "en", prompt: "Language" },
   "pt-br": { label: "Português (Brasil)", tag: "pt-BR", prompt: "Idioma" },
   fr: { label: "Français", tag: "fr", prompt: "Langue" },
+  "zh-cn": { label: "简体中文", tag: "zh-CN", prompt: "语言" },
 } as const;
 
 export const locales = ["es", "en", ...translatedLocales] as const;

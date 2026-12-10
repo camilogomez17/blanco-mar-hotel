@@ -2,7 +2,7 @@
 import { translate } from "../data/full-translations";
 import { useEffect, useRef, useState } from "react";
 
-type Props = { locale: "es-CO" | "en-US" | "pt-BR" | "fr"; today: string; checkIn: string; checkOut: string; onCheckIn: (date: string) => void; onCheckOut: (date: string) => void };
+type Props = { locale: "es-CO" | "en-US" | "pt-BR" | "fr" | "zh-CN"; today: string; checkIn: string; checkOut: string; onCheckIn: (date: string) => void; onCheckOut: (date: string) => void };
 const iso = (date: Date) => date.toISOString().slice(0,10);
 const parse = (date: string) => new Date(date+"T00:00:00Z");
 const shiftMonth = (date: string, offset: number) => {
@@ -11,7 +11,7 @@ const shiftMonth = (date: string, offset: number) => {
 };
 export default function StayCalendar({locale,today,checkIn,checkOut,onCheckIn,onCheckOut}:Props){
   const es=locale==="es-CO";
-  const language = locale === "pt-BR" ? "pt-br" : locale === "fr" ? "fr" : "en";
+  const language = locale === "pt-BR" ? "pt-br" : locale === "fr" ? "fr" : locale === "zh-CN" ? "zh-cn" : "en";
   const [active,setActive]=useState<"in"|"out"|null>(null);
   const [month,setMonth]=useState("");
   const root=useRef<HTMLDivElement>(null);

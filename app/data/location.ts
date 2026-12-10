@@ -13,6 +13,7 @@ export const nearbyRoutes = [
 export const locationDescription = {
   es: "Blanco Mar Hotel está en la Carrera 3 No. 18-113, El Rodadero, Santa Marta, Colombia.",
   "pt-br": "O Blanco Mar Hotel fica na Carrera 3 No. 18-113, El Rodadero, Santa Marta, Colômbia.",
+  "zh-cn": "Blanco Mar 酒店位于哥伦比亚圣玛尔塔的埃尔罗达德罗，地址为 Carrera 3 No. 18-113。",
   fr: "Le Blanco Mar Hotel se trouve Carrera 3 No. 18-113, à El Rodadero, Santa Marta, en Colombie.",
   en: "Blanco Mar Hotel is at Carrera 3 No. 18-113 in El Rodadero, Santa Marta, Colombia.",
 };

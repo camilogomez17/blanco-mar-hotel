@@ -6,12 +6,15 @@ import type { GalleryCategory, GalleryPhoto } from "../data/gallery";
 
 import { copy } from "../data/localized-copy";
 
-const { all: ptAll, hotel: ptHotel, rooms: ptRooms, amenities: ptAmenities, ...ptControls } = copy["pt-br"].gallery;
-const { all: frAll, hotel: frHotel, rooms: frRooms, amenities: frAmenities, ...frControls } = copy.fr.gallery;
+function localizedLabels(locale: keyof typeof copy) {
+  const { all, hotel, rooms, amenities, ...controls } = copy[locale].gallery;
+  return { categories: { all, hotel, rooms, amenities }, ...controls };
+}
 
 const labels = {
-  "pt-br": { categories: { all: ptAll, hotel: ptHotel, rooms: ptRooms, amenities: ptAmenities }, ...ptControls },
-  fr: { categories: { all: frAll, hotel: frHotel, rooms: frRooms, amenities: frAmenities }, ...frControls },
+  "pt-br": localizedLabels("pt-br"),
+  fr: localizedLabels("fr"),
+  "zh-cn": localizedLabels("zh-cn"),
   es: {
     categories: {
       all: "Todas",

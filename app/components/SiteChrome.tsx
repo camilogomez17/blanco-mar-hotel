@@ -13,12 +13,11 @@ export function SiteHeader() {
   }, [locale]);
   if (locale === "es") return <EsHeader />;
   if (locale === "en") return <EnHeader />;
-  return null;
+  return <EnHeader language={locale} />;
 }
 
 export function SiteFooter() {
   const locale = localeForPath(usePathname());
   if (locale === "es") return <EsFooter />;
-  if (locale === "en") return <EnFooter />;
-  return null;
+  return <EnFooter language={locale} />;
 }

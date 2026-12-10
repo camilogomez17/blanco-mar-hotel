@@ -1,3 +1,6 @@
+import type { Locale } from "../data/locales";
+import { localizedPath } from "../data/locales";
+import { translate } from "../data/full-translations";
 import Link from "next/link";
 
 const icons = [
@@ -9,15 +12,15 @@ const icons = [
   <><rect x="3" y="2" width="10" height="20" rx="2"/><path d="M7 18h2"/><circle cx="17" cy="8" r="3"/><path d="M17 11v9m0-3h3m-3-3h2"/></>
 ];
 
-export default function BlueThreeBenefits({language}:{language:"es"|"en"}) {
-  const english=language==="en";
+export default function BlueThreeBenefits({language}:{language: Locale}) {
+  const english=language !== "es";
   const items=english?[
-    ["Explore our rooms","/en/rooms"],
-    ["Guest information","/en/hotel-information"],
-    ["Discover amenities","/en/hotel-information"],
-    ["Explore our location","/en/location"],
-    ["Ask about special stays","/en/contact"],
-    ["Contact and reservations","/en/contact"]
+    [translate(language, "Explore our rooms"),localizedPath("rooms", language)],
+    [translate(language, "Guest information"),localizedPath("information", language)],
+    [translate(language, "Discover amenities"),localizedPath("information", language)],
+    [translate(language, "Explore our location"),localizedPath("location", language)],
+    [translate(language, "Ask about special stays"),localizedPath("contact", language)],
+    [translate(language, "Contact and reservations"),localizedPath("contact", language)]
   ]:[
     ["Explora nuestras habitaciones","/habitaciones"],
     ["Información para huéspedes","/informacion-del-hotel"],
@@ -33,7 +36,7 @@ export default function BlueThreeBenefits({language}:{language:"es"|"en"}) {
         {items.map(([label,href],index)=><li key={href+label}>
           <Link href={href}>
             <svg className="bluethree-benefit-icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[index]}</svg>
-            <span>{label}</span>
+            <span>{translate(language, label)}</span>
           </Link>
         </li>)}
       </ul>

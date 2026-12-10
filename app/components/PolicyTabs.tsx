@@ -1,8 +1,10 @@
 "use client";
 
+import type { Locale } from "../data/locales";
+import { translate } from "../data/full-translations";
 import { useState } from "react";
 
-type Language = "es" | "en";
+type Language = Locale;
 const policyContent = {
   es: [
     { title: "Tarifas y cargos", icon: "S/", body: "Los precios se expresan en pesos colombianos." },
@@ -24,16 +26,17 @@ const policyContent = {
 
 export default function PolicyTabs({ language }: { language: Language }) {
   const [active, setActive] = useState(0);
-  const policies = [...policyContent[language].slice(1), policyContent[language][0]];
+  const content = policyContent[language === "es" ? "es" : "en"];
+  const policies = [...content.slice(1), content[0]];
   const policy = policies[active];
-  return <section className="policy-tabs" aria-label={language === "es" ? "Políticas del hotel" : "Hotel policies"}>
-    <div className="policy-tabs-list" role="tablist" aria-label={language === "es" ? "Categorías de políticas" : "Policy categories"}>
+  return <section className="policy-tabs" aria-label={language === "es" ? "Políticas del hotel" : translate(language, "Hotel policies")}>
+    <div className="policy-tabs-list" role="tablist" aria-label={language === "es" ? "Categorías de políticas" : translate(language, "Policy categories")}>
       {policies.map((item, index) => <button key={item.title} id={`policy-tab-${index}`} type="button" role="tab" aria-controls={`policy-panel-${index}`} aria-selected={active === index} tabIndex={active === index ? 0 : -1} className={active === index ? "policy-tab is-active" : "policy-tab"} onClick={() => setActive(index)}>
-        <span className="policy-tab-icon" aria-hidden="true">{item.icon}</span><span>{item.title}</span>
+        <span className="policy-tab-icon" aria-hidden="true">{item.icon}</span><span>{translate(language, item.title)}</span>
       </button>)}
     </div>
     <div className="policy-tab-panel" role="tabpanel" id={`policy-panel-${active}`} aria-labelledby={`policy-tab-${active}`} tabIndex={0}>
-      {"rows" in policy && policy.rows ? <dl className="policy-tab-rows">{policy.rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl> : <p>{policy.body}</p>}
+      {"rows" in policy && policy.rows ? <dl className="policy-tab-rows">{policy.rows.map(([label, value]) => <div key={label}><dt>{translate(language, label)}</dt><dd>{translate(language, value)}</dd></div>)}</dl> : <p>{translate(language, policy.body ?? "")}</p>}
     </div>
   </section>;
 }

@@ -1,3 +1,6 @@
+import type { Locale } from "../data/locales";
+import { localizedPath } from "../data/locales";
+import { translate } from "../data/full-translations";
 import Link from "next/link";
 
 const questions = {
@@ -25,22 +28,22 @@ const questions = {
   ],
 } as const;
 
-export default function HomeFaq({ language }: { language: "es" | "en" }) {
+export default function HomeFaq({ language }: { language: Locale }) {
   const es = language === "es";
 
   return (
     <section className="section-wrap home-faq" aria-labelledby="home-faq-heading">
-      <h2 id="home-faq-heading">{es ? "Preguntas frecuentes" : "Frequently asked questions"}</h2>
+      <h2 id="home-faq-heading">{es ? "Preguntas frecuentes" : translate(language, "Frequently asked questions")}</h2>
       <div className="hotel-policy-accordion">
-        {questions[language].map(([question, answer]) => (
+        {questions[es ? "es" : "en"].map(([question, answer]) => (
           <details key={question}>
-            <summary>{question} <span aria-hidden="true" /></summary>
-            <div className="hotel-policy-accordion-content"><p>{answer}</p></div>
+            <summary>{translate(language, question)} <span aria-hidden="true" /></summary>
+            <div className="hotel-policy-accordion-content"><p>{translate(language, answer)}</p></div>
           </details>
         ))}
       </div>
-      <Link className="text-link" href={es ? "/informacion-del-hotel" : "/en/hotel-information"}>
-        {es ? "Ver información y políticas del hotel" : "View hotel information and policies"}
+      <Link className="text-link" href={es ? "/informacion-del-hotel" : localizedPath("information", language)}>
+        {es ? "Ver información y políticas del hotel" : translate(language, "View hotel information and policies")}
       </Link>
     </section>
   );

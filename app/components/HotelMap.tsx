@@ -1,5 +1,7 @@
 "use client";
 
+import type { Locale } from "../data/locales";
+import { translate } from "../data/full-translations";
 import { useEffect } from "react";
 import L from "leaflet";
 import { MapContainer, TileLayer, Marker, Popup, ZoomControl, useMap } from "react-leaflet";
@@ -10,7 +12,7 @@ import { hotelDirections, hotelMarkerColor, hotelPosition } from "../data/touris
 
 const hotelIcon = numberedMapIcon(1, hotelMarkerColor);
 
-function Fullscreen({ en }: { en: boolean }) {
+function Fullscreen({ language }: { language: Locale }) {
   const map = useMap();
   useEffect(() => {
     const control = new L.Control({ position: "topright" });
@@ -19,7 +21,7 @@ function Fullscreen({ en }: { en: boolean }) {
       const button = L.DomUtil.create("button", "", wrapper);
       button.type = "button";
       button.textContent = "⛶";
-      button.title = en ? "Toggle fullscreen" : "Pantalla completa";
+      button.title = language !== "es" ? translate(language, "Toggle fullscreen") : "Pantalla completa";
       button.setAttribute("aria-label", button.title);
       L.DomEvent.disableClickPropagation(wrapper);
       button.addEventListener("click", () => {
@@ -37,24 +39,24 @@ function Fullscreen({ en }: { en: boolean }) {
       control.remove();
       document.removeEventListener("fullscreenchange", resize);
     };
-  }, [map, en]);
+  }, [map, language]);
   return null;
 }
 
-export default function HotelMap({ language = "es" }: { language?: "es" | "en" }) {
-  const en = language === "en";
+export default function HotelMap({ language = "es" }: { language?: Locale }) {
+  const en = language !== "es";
   return (
     <MapContainer className="bluethree-leaflet" center={hotelPosition} zoom={16} zoomControl={false} scrollWheelZoom={false}>
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
       <ZoomControl position="bottomright" />
-      <Fullscreen en={en} />
+      <Fullscreen language={language} />
       <Marker position={hotelPosition} icon={hotelIcon} title="1. Blanco Mar Hotel" />
         <Popup position={hotelPosition} offset={[0, -14]} className="bluethree-popup" closeButton={false} closeOnClick={false} closeOnEscapeKey={false} autoClose={false} autoPan={false} maxWidth={300} minWidth={180}>
           <div className="bluethree-popup-content">
             <div>
               <strong>1. Blanco Mar Hotel</strong>
               <span>Carrera 3 No. 18-113, El Rodadero, Santa Marta, Colombia</span>
-              <a href={hotelDirections} target="_blank" rel="noopener noreferrer">{en ? "Get directions ↗" : "Cómo llegar ↗"}</a>
+              <a href={hotelDirections} target="_blank" rel="noopener noreferrer">{en ? translate(language, "Get directions ↗") : "Cómo llegar ↗"}</a>
             </div>
           </div>
         </Popup>

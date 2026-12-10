@@ -1,3 +1,6 @@
+import { localizedPath } from "../../data/locales";
+import { translate } from "../../data/full-translations";
+import type { Locale } from "../../data/locales";
 import Link from "next/link";
 
 export const services = [
@@ -71,17 +74,17 @@ export function ServiceIcon({ icon }: { icon: string }) {
   </svg>;
 }
 
-export function ServicesGrid({ full = false }: { full?: boolean }) {
+export function ServicesGrid({ full = false, language = "en" }: { full?: boolean; language?: Locale }) {
   return <div className={full ? "amenities-content amenities-full" : "amenities-content"}>
-    <h2 className="amenities-heading">{full ? "Blanco Mar Hotel amenities" : "Our amenities"}</h2>
+    <h2 className="amenities-heading">{full ? translate(language, "Blanco Mar Hotel amenities") : translate(language, "Our amenities")}</h2>
     <ul className="hotel-amenity-grid">
       {services.map((service) => <li key={service.name} className="hotel-amenity-item">
         <ServiceIcon icon={service.icon} />
-        <span>{service.name}</span>
-        {full && <p>{service.detail}</p>}
+        <span>{translate(language, service.name)}</span>
+        {full && <p>{translate(language, service.detail)}</p>}
       </li>)}
     </ul>
-    {!full && <div className="amenities-action"><Link href="/en/hotel-information" className="amenities-all-button">All services</Link></div>}
-    <p className="amenities-disclaimer">Amenities may vary by room, date and availability. Confirm conditions directly with the hotel.</p>
+    {!full && <div className="amenities-action"><Link href={localizedPath("information", language)} className="amenities-all-button">{translate(language, "All services")}</Link></div>}
+    <p className="amenities-disclaimer">{translate(language, "Amenities may vary by room, date and availability. Confirm conditions directly with the hotel.")}</p>
   </div>;
 }

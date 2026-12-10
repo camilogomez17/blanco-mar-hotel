@@ -1,5 +1,8 @@
+import type { Locale } from "../data/locales";
+import { translate } from "../data/full-translations";
 import { emailHref, phoneDisplay, phoneHref } from "@/app/data/contact";
 import { tripAdvisor, whatsapp } from "../data/hotel";
+
 
 
 const socialLinks = [
@@ -8,18 +11,18 @@ const socialLinks = [
   { name: "Google Maps", href: "https://www.google.com/maps/dir/?api=1&destination=11.195237,-74.226814", icon: <path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7Zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" /> },
 ];
 
-export default function HotelInformationContact({ language }: { language: "es" | "en" }) {
+export default function HotelInformationContact({ language }: { language: Locale }) {
   const es = language === "es";
 
   return (
-    <section className="services-page-contact" aria-label={es ? "Contacto del hotel" : "Hotel contact"}>
+    <section className="services-page-contact" aria-label={es ? "Contacto del hotel" : translate(language, "Hotel contact")}>
       <div className="section-wrap hotel-information-contact">
         <div className="hotel-information-contact-channels">
           <a className="hotel-information-phone" href={phoneHref}>{phoneDisplay}</a>
           <ul className="hotel-information-socials">
             {socialLinks.map(({ name, href, icon }) => (
               <li key={name}>
-                <a href={href} aria-label={name} target="_blank" rel="noopener noreferrer">
+                <a href={href} aria-label={translate(language, name)} target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{icon}</svg>
                 </a>
               </li>
@@ -28,10 +31,10 @@ export default function HotelInformationContact({ language }: { language: "es" |
         </div>
         <div className="hotel-information-contact-actions">
           <a className="button button-dark" href={whatsapp} target="_blank" rel="noopener noreferrer">
-            {es ? "Reservas" : "Reservations"}
+            {es ? "Reservas" : translate(language, "Reservations")}
           </a>
           <a className="button button-outline" href={phoneHref}>
-            {es ? "Contactar al hotel" : "Contact the hotel"}
+            {es ? "Contactar al hotel" : translate(language, "Contact the hotel")}
           </a>
         </div>
       </div>

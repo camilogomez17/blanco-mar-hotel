@@ -1,5 +1,7 @@
 "use client";
 
+import type { Locale } from "../data/locales";
+import { translate } from "../data/full-translations";
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import { MapContainer, Marker, Popup, TileLayer, ZoomControl, useMap } from "react-leaflet";
@@ -10,12 +12,12 @@ import { numberedMapIcon } from "./numberedMapIcon";
 
 type MapProps = {
   stops: TouristStop[];
-  en: boolean;
+  language: Locale;
   requested: { number: number } | null;
   onSelect: (number: number) => void;
 };
 
-function TouristMarkers({ stops, en, requested, onSelect }: MapProps) {
+function TouristMarkers({ stops, language, requested, onSelect }: MapProps) {
   const markers = useRef(new Map<number, L.Marker>());
   const map = useMap();
 
@@ -51,7 +53,7 @@ function TouristMarkers({ stops, en, requested, onSelect }: MapProps) {
               <strong>{stop.number}. {stop.name}</strong>
               <span>{stop.description}</span>
               {stop.address && <span>{stop.address}</span>}
-              <a href={stop.directions} target="_blank" rel="noopener noreferrer">{en ? "Get directions ↗" : "Cómo llegar ↗"}</a>
+              <a href={stop.directions} target="_blank" rel="noopener noreferrer">{language !== "es" ? translate(language, "Get directions ↗") : "Cómo llegar ↗"}</a>
             </div>
           </div>
         </Popup>
@@ -70,7 +72,7 @@ export default function TouristMap(props: MapProps) {
       bounds={L.latLngBounds(nearbyPositions)}
       boundsOptions={{ padding: [36, 36], maxZoom: 16 }} zoomControl={false} scrollWheelZoom={false}>
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
-      <ZoomControl position="bottomright" zoomInTitle={props.en ? "Zoom in" : "Acercar"} zoomOutTitle={props.en ? "Zoom out" : "Alejar"} />
+      <ZoomControl position="bottomright" zoomInTitle={props.language !== "es" ? translate(props.language, "Zoom in") : "Acercar"} zoomOutTitle={props.language !== "es" ? translate(props.language, "Zoom out") : "Alejar"} />
       <TouristMarkers {...props} />
     </MapContainer>
   );

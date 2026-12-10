@@ -15,8 +15,9 @@ function directionsTo(destination: string, origin?: string) {
 
 export const hotelDirections = directionsTo(hotelDestination);
 
-type Language = "es" | "en";
-type LocalizedText = Record<Language, string>;
+import type { Locale } from "./locales";
+import { translate } from "./full-translations";
+type LocalizedText = Record<"es" | "en", string>;
 
 type Place = {
   name: string;
@@ -90,7 +91,7 @@ export type TouristStop = {
   directions: string;
 };
 
-export function getTouristStops(language: Language, includeNearby: boolean): TouristStop[] {
+export function getTouristStops(language: Locale, includeNearby: boolean): TouristStop[] {
   const hotel = {
     number: 1,
     name: "Blanco Mar Hotel",
@@ -105,7 +106,7 @@ export function getTouristStops(language: Language, includeNearby: boolean): Tou
   return [hotel, ...places.map((place, index) => ({
     number: index + 2,
     name: place.name,
-    description: categories[place.category][language],
+    description: translate(language, categories[place.category][language === "es" ? "es" : "en"]),
     position: place.position,
     address: place.address,
     outsideOverview: place.outsideOverview,
